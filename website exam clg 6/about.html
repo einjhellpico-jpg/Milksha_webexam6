@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Milksha</title>
+  <link rel="stylesheet" href="milksha.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Milksha Logo">
+  </a>
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="location.html">Location</a></li>
+    <li><a href="developers.html">Developers</a></li>
+  </ul>
+  <div id="order">
+    <button class="btn-order" onclick="openCart()">🛒 Order now (<span id="cart-count">0</span>)</button>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text">
+    <h2>Grab a Drink In Store</h2>
+    <p>Step into Milksha's first ever Philippines concept store! We offer fresh milk and tea beverages, crafted with high quality ingredients and brewed using traditional Taiwanese methods.</p>
+    <p>Enjoy customizable, expertly made drinks, handcrafted in-store for a delightful tasting experience. Available also through select Chowking branches nationwide.</p>
+    <p>Since our founding in Taiwan, Milksha has been committed to delivering pure freshness in every sip. Now, the Philippines gets to experience the Milksha difference!</p>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <span class="big-icon"><img src="images.png" alt="Milksha Logo"></span>
+      <h3>Milksha Philippines</h3>
+      <p style="font-size:14px;color:var(--text-light);margin-top:8px;">First Concept Store in the Philippines</p>
+      <div class="stats">
+        <div class="stat"><div class="num">30+</div><div class="label">Drinks</div></div>
+        <div class="stat"><div class="num">10+</div><div class="label">Locations</div></div>
+        <div class="stat"><div class="num">★4.9</div><div class="label">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div id="cart-overlay"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">X</button>
+  </div>
+  <div id="cart-items">
+    <p class="cart-empty">Your cart is empty 🧋<br>Add some drinks!</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-price">₱0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🐄 Milksha</h3>
+      <p>Authentic Taiwanese milk tea, brewed fresh daily with premium ingredients. Your milk tea companion in the Philippines.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/MilkshaPH/" target="_blank">f</a>
+        <a href="https://x.com/Milksha_Milksha" target="_blank">t</a>
+        <a href="https://www.youtube.com/watch?v=YIm6fjUFkyQ" target="_blank">▶</a>
+        <a href="https://www.instagram.com/milkshaph/" target="_blank">📷</a>
+        <a href="https://www.tiktok.com/@milkshaph" target="_blank">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="location.html">Locations</a></li>
+        <li><a href="developers.html">Developers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright 2025 © Milksha Philippines. All rights reserved.</div>
+</footer>
+
+<script src="milksha.js"></script>
+</body>
+</html>

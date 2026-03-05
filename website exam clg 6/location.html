@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locations - Milksha</title>
+  <link rel="stylesheet" href="milksha.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Milksha Logo">
+  </a>
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="location.html" class="active">Location</a></li>
+    <li><a href="developers.html">Developers</a></li>
+  </ul>
+  <div id="order">
+    <button class="btn-order" onclick="openCart()">🛒 Order now (<span id="cart-count">0</span>)</button>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Our Locations</h1>
+  <div class="hero-circle"></div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-area">
+  <div class="search-wrap">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input id="searchInput" type="text" placeholder="Enter location">
+    <button id="clearBtn" title="Clear">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+  <div class="city-select-wrap">
+    <select id="citySelect" onchange="onCityChange(this)">
+      <option value="">Select city</option>
+      <option value="taguig">Taguig</option>
+      <option value="makati">Makati</option>
+      <option value="quezon city">Quezon City</option>
+      <option value="pasay">Pasay</option>
+      <option value="cavite">Cavite</option>
+      <option value="muntinlupa">Muntinlupa</option>
+      <option value="mandaluyong">Mandaluyong</option>
+    </select>
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </div>
+</div>
+
+<!-- LOCATIONS LIST -->
+<main>
+  <div id="locationsList"></div>
+  <div id="noResults">
+    <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <p>No locations found for "<span id="noResultsQuery"></span>".</p>
+  </div>
+
+  <div class="extra-section">
+    <h2>Menu</h2>
+    <p>Check our milk tea and drinks menu <a href="menu.html">here</a>.</p>
+  </div>
+
+  <div class="extra-section">
+    <h2>About Us</h2>
+    <p>Milksha is a premium Taiwanese milk tea brand known for its fresh, high-quality ingredients and signature drinks.</p>
+  </div>
+</main>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div id="cart-overlay"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">X</button>
+  </div>
+  <div id="cart-items">
+    <p class="cart-empty">Your cart is empty 🧋<br>Add some drinks!</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-price">₱0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🐄 Milksha</h3>
+      <p>Authentic Taiwanese milk tea, brewed fresh daily with premium ingredients. Your milk tea companion in the Philippines.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/MilkshaPH/" target="_blank">f</a>
+        <a href="https://x.com/Milksha_Milksha" target="_blank">t</a>
+        <a href="https://www.youtube.com/watch?v=YIm6fjUFkyQ" target="_blank">▶</a>
+        <a href="https://www.instagram.com/milkshaph/" target="_blank">📷</a>
+        <a href="https://www.tiktok.com/@milkshaph" target="_blank">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="location.html">Locations</a></li>
+        <li><a href="developers.html">Developers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright 2025 © Milksha Philippines. All rights reserved.</div>
+</footer>
+
+<script src="milksha.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developers - Milksha</title>
+  <link rel="stylesheet" href="milksha.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Milksha Logo">
+  </a>
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="location.html">Location</a></li>
+    <li><a href="developers.html" class="active">Developers</a></li>
+  </ul>
+  <div id="order">
+    <button class="btn-order" onclick="openCart()">🛒 Order now (<span id="cart-count">0</span>)</button>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- DEVELOPERS -->
+<section class="developers">
+  <h1>Meet the Developers</h1>
+  <div class="container">
+
+    <div class="dev-card">
+      <div class="avatar avatar1">AP</div>
+      <h3>Angel Pico</h3>
+      <p>Main Programmer</p>
+      <button onclick="openModal('Angel D. Pico', 'Main Programmer', '')">View Info</button>
+    </div>
+
+    <div class="dev-card">
+      <div class="avatar avatar2">JH</div>
+      <h3>Jolo Hao</h3>
+      <p>Main Programmer</p>
+      <button onclick="openModal('Jolo A. Hao', 'Main Programmer', '')">View Info</button>
+    </div>
+
+    <div class="dev-card">
+      <div class="avatar avatar3">CA</div>
+      <h3>Charizze Kiera Argota</h3>
+      <p>Programmer</p>
+      <button onclick="openModal('Charizze Kiera D. Argota', 'Programmer', '')">View Info</button>
+    </div>
+
+    <div class="dev-card">
+      <div class="avatar avatar4">JB</div>
+      <h3>Jasmine Ayana Bobiles</h3>
+      <p>Programmer</p>
+      <button onclick="openModal('Jasmine Ayana V. Bobiles', 'Programmer', '')">View Info</button>
+    </div>
+
+    <div class="dev-card">
+      <div class="avatar avatar5">DC</div>
+      <h3>Dan Feter Cura</h3>
+      <p>Programmer</p>
+      <button onclick="openModal('Dan Feter R. Cura', 'Programmer', '')">View Info</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEVELOPER MODAL -->
+<div id="devModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalName"></h2>
+    <h4 id="modalRole"></h4>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div id="cart-overlay"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">X</button>
+  </div>
+  <div id="cart-items">
+    <p class="cart-empty">Your cart is empty 🧋<br>Add some drinks!</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-price">₱0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🐄 Milksha</h3>
+      <p>Authentic Taiwanese milk tea, brewed fresh daily with premium ingredients. Your milk tea companion in the Philippines.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/MilkshaPH/" target="_blank">f</a>
+        <a href="https://x.com/Milksha_Milksha" target="_blank">t</a>
+        <a href="https://www.youtube.com/watch?v=YIm6fjUFkyQ" target="_blank">▶</a>
+        <a href="https://www.instagram.com/milkshaph/" target="_blank">📷</a>
+        <a href="https://www.tiktok.com/@milkshaph" target="_blank">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="location.html">Locations</a></li>
+        <li><a href="developers.html">Developers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright 2025 © Milksha Philippines. All rights reserved.</div>
+</footer>
+
+<script src="milksha.js"></script>
+</body>
+</html>

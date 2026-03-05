@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Milksha</title>
+  <link rel="stylesheet" href="milksha.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo">
+    <img src="logo.png" alt="Milksha Logo">
+  </a>
+  <ul id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="location.html">Location</a></li>
+    <li><a href="developers.html">Developers</a></li>
+  </ul>
+  <div id="order">
+    <button class="btn-order" onclick="openCart()">🛒 Order now (<span id="cart-count">0</span>)</button>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section id="hero">
+  <div id="hero-text"><h1>Drinks</h1></div>
+  <div id="hero-circle"></div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="milk-tea">Milk Tea</button>
+  <button class="filter-btn" data-filter="milk">Milk</button>
+  <button class="filter-btn" data-filter="pure-tea">Pure Tea</button>
+  <button class="filter-btn" data-filter="fruit-tea">Fruit Tea</button>
+  <button class="filter-btn" data-filter="smoothies">Smoothies</button>
+  <button class="filter-btn" data-filter="bestseller">Bestsellers</button>
+</div>
+
+<!-- MENU GRID -->
+<section id="menu-body">
+  <div id="menu-grid">
+
+    <div class="drink-card" data-category="milk-tea bestseller top-picks">
+      <img src="1.webp" alt="Signature 3Q Milk Tea">
+      <div class="drink-info">
+        <div class="drink-name">Signature 3Q Milk Tea</div>
+        <div class="drink-tags"><span class="drink-tag">Bestseller</span><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱140</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱160</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Signature 3Q Milk Tea', 140, 160)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="milk bestseller">
+      <img src="2.webp" alt="Strawberry Coulis Milk">
+      <div class="drink-info">
+        <div class="drink-name">Strawberry Coulis Milk</div>
+        <div class="drink-tags"><span class="drink-tag">Bestseller</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱120</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱140</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Strawberry Coulis Milk', 120, 140)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="pure-tea bestseller top-picks">
+      <img src="3.webp" alt="Jasmine Green Tea with Cloudy Cream">
+      <div class="drink-info">
+        <div class="drink-name">Jasmine Green Tea with Cloudy Cream</div>
+        <div class="drink-tags"><span class="drink-tag">Bestseller</span><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱120</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Jasmine Green Tea with Cloudy Cream', null, 120)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="milk-tea top-picks">
+      <img src="4.webp" alt="Signature Milk Tea with Honey Pearls">
+      <div class="drink-info">
+        <div class="drink-name">Signature Milk Tea with Honey Pearls</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱120</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱140</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Signature Milk Tea with Honey Pearls', 120, 140)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="fruit top-picks">
+      <img src="5.webp" alt="Honey Lemonade with Green Tea Jelly">
+      <div class="drink-info">
+        <div class="drink-name">Honey Lemonade with Green Tea Jelly</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱140</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱160</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Honey Lemonade with Green Tea Jelly', 140, 160)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="fruit-tea top-picks">
+      <img src="6.webp" alt="Orange Juice Green Tea with Aloe">
+      <div class="drink-info">
+        <div class="drink-name">Orange Juice Green Tea with Aloe</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱160</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱180</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Orange Juice Green Tea with Aloe', 160, 180)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="fruit-tea top-picks">
+      <img src="7.webp" alt="3Q Grapefruit Green Tea">
+      <div class="drink-info">
+        <div class="drink-name">3Q Grapefruit Green Tea</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱160</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱180</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('3Q Grapefruit Green Tea', 160, 180)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="pure-tea top-picks">
+      <img src="8.webp" alt="Japanese Matcha with Cloudy Cream">
+      <div class="drink-info">
+        <div class="drink-name">Japanese Matcha with Cloudy Cream</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱120</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Japanese Matcha with Cloudy Cream', null, 120)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="milk bestseller top-picks">
+      <img src="9.webp" alt="Brown Sugar Milk with Honey Pearls">
+      <div class="drink-info">
+        <div class="drink-name">Brown Sugar Milk with Honey Pearls</div>
+        <div class="drink-tags"><span class="drink-tag">Bestseller</span><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱140</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱160</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Brown Sugar Milk with Honey Pearls', 140, 160)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="milk top-picks">
+      <img src="10.webp" alt="Fresh Taro Milk">
+      <div class="drink-info">
+        <div class="drink-name">Fresh Taro Milk</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱160</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱180</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Fresh Taro Milk', 160, 180)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="milk top-picks">
+      <img src="11.webp" alt="Valrhona Cocoa Milk with Pudding">
+      <div class="drink-info">
+        <div class="drink-name">Valrhona Cocoa Milk with Pudding</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱170</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱190</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Valrhona Cocoa Milk with Pudding', 170, 190)">Add to Order</button>
+      </div>
+    </div>
+
+    <div class="drink-card" data-category="smoothies top-picks">
+      <img src="12.webp" alt="Strawberry Valrhona Cocoa Smoothie">
+      <div class="drink-info">
+        <div class="drink-name">Strawberry Valrhona Cocoa Smoothie</div>
+        <div class="drink-tags"><span class="drink-tag">Top Pick</span></div>
+        <div class="drink-price">
+          <div class="price-item"><span class="price-label">M</span><span class="price-value">₱160</span></div>
+          <div class="price-item"><span class="price-label">L</span><span class="price-value">₱180</span></div>
+        </div>
+        <button class="btn-add" onclick="openSizeModal('Strawberry Valrhona Cocoa Smoothie', 160, 180)">Add to Order</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAGINATION -->
+<div class="pagination">
+  <button class="page-nav" id="prev-btn" onclick="changePage('prev')">&#8592; Prev</button>
+  <div id="page-numbers"></div>
+  <button class="page-nav" id="next-btn" onclick="changePage('next')">Next &#8594;</button>
+</div>
+
+<!-- SIZE MODAL -->
+<div id="size-modal-overlay">
+  <div id="size-modal">
+    <h3 id="modal-name">Drink Name</h3>
+    <p>Choose your size</p>
+    <div class="size-options">
+      <button class="size-btn" id="btn-size-m" data-size="M">
+        <span class="size-label">M</span>
+        <span class="size-oz">16 fl oz</span>
+        <span class="size-price">₱0</span>
+      </button>
+      <button class="size-btn" id="btn-size-l" data-size="L">
+        <span class="size-label">L</span>
+        <span class="size-oz">22 fl oz</span>
+        <span class="size-price">₱0</span>
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeSizeModal()">Cancel</button>
+      <button class="btn-confirm" onclick="confirmAddToCart()">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART OVERLAY & SIDEBAR -->
+<div id="cart-overlay"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Order</h3>
+    <button class="cart-close" onclick="closeCart()">X</button>
+  </div>
+  <div id="cart-items">
+    <p class="cart-empty">Your cart is empty 🧋<br>Add some drinks!</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-price">₱0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Place Order</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🐄 Milksha</h3>
+      <p>Authentic Taiwanese milk tea, brewed fresh daily with premium ingredients. Your milk tea companion in the Philippines.</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/MilkshaPH/" target="_blank">f</a>
+        <a href="https://x.com/Milksha_Milksha" target="_blank">t</a>
+        <a href="https://www.youtube.com/watch?v=YIm6fjUFkyQ" target="_blank">▶</a>
+        <a href="https://www.instagram.com/milkshaph/" target="_blank">📷</a>
+        <a href="https://www.tiktok.com/@milkshaph" target="_blank">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="location.html">Locations</a></li>
+        <li><a href="developers.html">Developers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">Copyright 2025 © Milksha Philippines. All rights reserved.</div>
+</footer>
+
+<script src="milksha.js"></script>
+</body>
+</html>
